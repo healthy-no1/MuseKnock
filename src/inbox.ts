@@ -1,4 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
+import { transferGrant } from './one-time-grant.ts'
+import { sealOnce } from './one-time-transfer.ts'
 import { pollBluesky, type BlueskyCheckpoint } from './bluesky.ts'
 import { pollBlueskyNotifications } from './bluesky-notifications.ts'
 import { advanceWebLogin, beginWebLogin, browserSetupError, type BrowserSetupSession } from './browser-setup.ts'
@@ -23,6 +25,9 @@ export type MuseBindings = MuseDeviceBindings & {
 }
 
 export class Inbox extends DurableObject<MuseBindings> {
+  async takeSdkOnce(id: string, publicKey: string) {
+    return sealOnce(this.ctx.storage, transferGrant, this.env.MUSE_SDK_TOKEN, id, publicKey)
+  }
   private queue: DeliveryQueue
   private device: MuseDevice | null
   private pairing: string | null

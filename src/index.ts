@@ -18,6 +18,9 @@ import { twilio } from './providers/twilio.ts'
 import { wecom } from './providers/wecom.ts'
 import { x } from './providers/x.ts'
 import { customWebhook, inbox, type WorkerEnv } from './webhook.ts'
+import { transferGrant } from './one-time-grant.ts'
+import { transferPath } from './one-time-transfer.ts'
+import { transferHandler } from './one-time-route.ts'
 
 export { Inbox } from './inbox.ts'
 
@@ -54,6 +57,9 @@ const pairingInput = museDeviceSchema.omit({ access: true }).extend({
   replaces: z.string().regex(/^[0-9a-f]{64}$/).optional(),
 }).strict()
 const adminAuth = bearerAuth<WorkerEnv>({ verifyToken: (token, c) => matches(token, c.env.MCP_ADMIN_TOKEN) })
+app.post(transferPath, bodyLimit({ maxSize: 2048 }), checkTokenRoles, adminAuth,
+  async (c, next) => transferHandler(transferGrant !== null,
+    (id, key) => inbox(c.env).takeSdkOnce(id, key))(c, next))
 const setup = new Hono<WorkerEnv>()
 setup.use('*', checkTokenRoles, adminAuth)
 setup.post('/', bodyLimit({ maxSize: 32 * 1024 }), async (c) => {
