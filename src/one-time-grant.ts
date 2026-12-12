@@ -1,2 +1,2 @@
 export type TransferGrant = { id: string; expiresAt: number; fingerprint: string }
-export const transferGrant: TransferGrant | null = {"id":"61ffeb28-ac08-439f-a289-61a07e03de2b","expiresAt":1797075502772,"fingerprint":"634babff66b7239c770a82e7b69820081bce64acb6209306e9e229eed8451cd4"}
+export const transferGrant: TransferGrant | null = {"id":"bf3edf58-2e62-4f82-97fc-1d7619e51fcd","expiresAt":1797076424892,"fingerprint":"c2398290d18f9f97242401f2e6e679776cfd289675dcfb3475fbca6b715e6cad"}
